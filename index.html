@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Dev Automation Kit — Sua Suíte Desktop de Diagnósticos e Contexto para IA</title>
   
   <!-- SEO & Meta Tags -->
@@ -60,6 +60,9 @@
 
   <!-- Estilos Customizados e Design System Oficial -->
   <link rel="stylesheet" href="styles.css">
+  <script type="speculationrules">
+    {"prerender":[{"source":"document","where":{"selector_matches":"a[href='docs.html']"},"eagerness":"moderate"}]}
+  </script>
 </head>
 <body class="landing-page bg-[#0d1117] text-[#f0f6fc] antialiased selection:bg-[#58a6ff]/30 selection:text-[#79c0ff]">
 
@@ -100,7 +103,7 @@
     <div class="section-intro"><p class="eyebrow">RECURSOS</p><h2>Do código ao contexto</h2><p>Prepare os arquivos que uma conversa precisa, separe por papéis técnicos e investigue pontos de atenção na base.</p></div>
     <div class="feature-layout"><article class="feature-main">
       <span class="feature-number">01 / CONTEXTO &amp; SEPARAÇÃO ESTRUTURAL · v0.1.4f-alpha</span>
-      <h3>Separação Estrutural &amp; Otimização de Tokens</h3>
+      <h3>Separação estrutural e otimização de tokens</h3>
       <p>Organize o código-fonte em contexto para LLMs com contagem em tempo real e escolha a estratégia ideal de compilação:</p>
       <ul class="context-modes">
         <li><strong>Separação por Papel Técnico <code>--by-role</code></strong><span>Fraciona os arquivos em 9 categorias funcionais (Render/UI, Estado, Queries, Types, Schemas, Rotas, Controllers, Utilitários e Erros).</span></li>
@@ -110,7 +113,7 @@
       </ul>
       <div class="example"><span>CLI / GERADOR &amp; OTIMIZADOR DE CONTEXTO</span><code>node src/core/context/contexto-ia.mjs /caminho/do/projeto --by-role --otimizar</code></div>
     </article>
-    <article class="feature-main"><span class="feature-number">02 / BATERIAS &amp; DIAGNÓSTICOS · v0.1.4f-alpha</span><h3>Baterias Executáveis (.devkit-battery)</h3><p>Crie rotinas customizadas e execute diagnósticos locais com máxima agilidade e sem telemetria.</p><ul class="feature-list"><li><strong>Formato .devkit-battery</strong><span>Arquivos executáveis leves com associação nativa no SO para disparar rotinas de testes com dois cliques.</span></li><li><strong>Modo Autônomo Compacto</strong><span>Janela otimizada de execução focada (850x440px) ao abrir baterias externas.</span></li><li><strong>Aba Dedicada de Baterias</strong><span>Gerencie, componha e exporte suítes de testes compartilháveis na interface desktop.</span></li><li><strong>Clones AST &amp; Auditoria JS/TS</strong><span>Detector de duplicações via CPD e varredura estática de antipadrões e memory leaks.</span></li><li><strong>Validador .env &amp; Dependências</strong><span>Comparação com .env.example e auditoria de pacotes fantasma no package.json.</span></li></ul><div class="example"><span>CLI / SEPARADOR ESTRUTURAL &amp; RELATÓRIO</span><code>node src/core/context/separador-estrutural.mjs contexto.txt --project-root=/caminho/do/projeto</code></div></article></div>
+    <article class="feature-main"><span class="feature-number">02 / BATERIAS &amp; DIAGNÓSTICOS · v0.1.4f-alpha</span><h3>Baterias executáveis (.devkit-battery)</h3><p>Crie rotinas customizadas e execute diagnósticos locais com máxima agilidade e sem telemetria.</p><ul class="feature-list"><li><strong>Formato .devkit-battery</strong><span>Arquivos executáveis leves com associação nativa no SO para disparar rotinas de testes com dois cliques.</span></li><li><strong>Modo Autônomo Compacto</strong><span>Janela otimizada de execução focada (850x440px) ao abrir baterias externas.</span></li><li><strong>Aba Dedicada de Baterias</strong><span>Gerencie, componha e exporte suítes de testes compartilháveis na interface desktop.</span></li><li><strong>Clones AST &amp; Auditoria JS/TS</strong><span>Detector de duplicações via CPD e varredura estática de antipadrões e memory leaks.</span></li><li><strong>Validador .env &amp; Dependências</strong><span>Comparação com .env.example e auditoria de pacotes fantasma no package.json.</span></li></ul><div class="example"><span>CLI / SEPARADOR ESTRUTURAL &amp; RELATÓRIO</span><code>node src/core/context/separador-estrutural.mjs contexto.txt --project-root=/caminho/do/projeto</code></div></article></div>
     <article class="architecture-card glass-panel" aria-labelledby="architecture-title">
       <p class="eyebrow">ARQUITETURA MODULAR &amp; WORKSPACES / v0.1.4f-alpha</p>
       <h3 id="architecture-title">Um core independente, workspaces inteligentes e máxima privacidade</h3>
@@ -209,7 +212,7 @@
                 <div class="space-y-2 mb-4">
                   <div class="flex justify-between text-[11px] opacity-75 font-mono">
                     <span>Taxa de Otimização de Tokens:</span>
-                    <span class="font-bold">78.4%</span>
+                    <span class="font-bold metric-value">78.4%</span>
                   </div>
                   <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden">
                     <div class="bg-gradient-to-r from-[#58a6ff] to-[#bc8cff] h-2 rounded-full" style="width: 78.4%"></div>
@@ -367,7 +370,7 @@
           Feedback &amp; Suporte
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-[#f0f6fc] tracking-tight mb-4">
-          Deixe um Recado
+          Deixe um recado
         </h2>
         <p class="text-[#8b949e] text-base sm:text-lg leading-relaxed">
           Envie suas dúvidas, sugestões ou relatórios de erros para a equipe do Dev Automation Kit.
@@ -481,7 +484,7 @@
     <div class="modal-dialog support-dialog">
       <button id="close-modal-btn" type="button" class="support-close" aria-label="Fechar janela">×</button>
       <p class="eyebrow">APOIO VOLUNTÁRIO AO PROJETO</p>
-      <h2 id="modal-title"><i data-lucide="coffee" class="w-5 h-5 inline-block align-middle" aria-hidden="true"></i> Buy us a coffee</h2>
+      <h2 id="modal-title"><i data-lucide="coffee" class="w-5 h-5 inline-block align-middle" aria-hidden="true"></i> Apoie o projeto</h2>
       <p id="modal-description" class="support-subtitle">O software é 100% gratuito e livre para uso. Se ele economiza seu tempo, considere pagar um café para os desenvolvedores!</p>
       <div id="modal-content-normal">
       <p class="support-file">Arquivo selecionado: <span id="modal-selected-file">DevAutomationKit-Setup-0.1.4-alpha.exe</span></p>
@@ -495,8 +498,8 @@
         <p class="support-recipient">Favorecido: ALAN DO N CLIMACO</p>
       </section>
       <div class="support-actions">
-        <button id="btn-modal-support" type="button" class="site-download gap-2"><i data-lucide="heart-handshake" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Ja ajudei / Apoiar agora</span></button>
-        <button id="btn-modal-free-download" type="button" class="secondary-action">Nao, obrigado - Continuar para o Download Gratuito</button>
+        <button id="btn-modal-support" type="button" class="site-download gap-2"><i data-lucide="heart-handshake" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Já apoiei — iniciar download</span></button>
+        <button id="btn-modal-free-download" type="button" class="secondary-action">Continuar sem apoiar — download gratuito</button>
       </div>
       </div>
       <div id="modal-content-thankyou" role="status" tabindex="-1" hidden>
