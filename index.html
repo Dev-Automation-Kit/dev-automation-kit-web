@@ -69,7 +69,7 @@
   <!-- =========================================================================
        A. CABEÇALHO / NAVBAR FIXA (ESTILO DESIGN SYSTEM)
        ========================================================================= -->
-  <header id="main-header" class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html" aria-current="page"><span aria-hidden="true">&gt;_</span> Dev Automation Kit<span class="site-version">v0.1.4f-alpha</span></a><nav class="site-nav" aria-label="Seções da página inicial"><a data-section-link href="#sobre">Início</a><a data-section-link href="#recursos">Recursos</a><a data-section-link href="#temas">Temas</a><a data-section-link href="#equipe">Equipe</a><a data-section-link href="#contato">Contato</a></nav><div class="site-destinations"><a href="docs.html" >Documentação</a><a class="site-download" href="#download">Download</a></div><button id="mobile-menu-btn" class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button></div><div id="mobile-menu" class="mobile-menu hidden"><nav aria-label="Seções da página inicial"><a data-section-link href="#sobre">Início</a><a data-section-link href="#recursos">Recursos</a><a data-section-link href="#temas">Temas</a><a data-section-link href="#equipe">Equipe</a><a data-section-link href="#contato">Contato</a></nav><div class="mobile-destinations"><a href="docs.html" >Documentação</a><a class="site-download" href="#download">Download</a></div></div></header>
+  <header id="main-header" class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html" aria-current="page"><span aria-hidden="true">&gt;_</span> Dev Automation Kit<span class="site-version">v0.1.4f-alpha</span></a><nav class="site-nav" aria-label="Seções da página inicial"><a data-section-link href="#sobre">Início</a><a data-section-link href="#recursos">Recursos</a><a data-section-link href="#temas">Temas</a><a data-section-link href="#roadmap">Em breve</a><a data-section-link href="#equipe">Equipe</a><a data-section-link href="#contato">Contato</a></nav><div class="site-destinations"><a href="docs.html" >Documentação</a><a class="site-download" href="#download">Download</a></div><button id="mobile-menu-btn" class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button></div><div id="mobile-menu" class="mobile-menu hidden"><nav aria-label="Seções da página inicial"><a data-section-link href="#sobre">Início</a><a data-section-link href="#recursos">Recursos</a><a data-section-link href="#temas">Temas</a><a data-section-link href="#roadmap">Em breve</a><a data-section-link href="#equipe">Equipe</a><a data-section-link href="#contato">Contato</a></nav><div class="mobile-destinations"><a href="docs.html" >Documentação</a><a class="site-download" href="#download">Download</a></div></div></header>
 
   <!-- =========================================================================
        B. HERO SECTION (APRESENTAÇÃO PRINCIPAL)
@@ -236,6 +236,64 @@
       </div>
       <p class="theme-preview-caption">Prévia visual de temas com dados ilustrativos. As abas Aero e Cyberpunk apresentam propostas em desenvolvimento.</p>
       <p class="theme-roadmap"><i data-lucide="route" aria-hidden="true"></i>Novos temas retrô e futuristas estão em desenvolvimento e serão lançados em futuras atualizações.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       D. ROADMAP / PRÓXIMOS RECURSOS (#roadmap)
+       ========================================================================= -->
+  <section id="roadmap" class="content-section roadmap-section">
+    <div class="site-container">
+      <header class="roadmap-header">
+        <span class="roadmap-badge">Roadmap v1.5.0</span>
+        <p class="eyebrow">PRÓXIMAS FUNCIONALIDADES</p>
+        <h2>Em breve no Dev Automation Kit</h2>
+        <p>Conheça os próximos recursos, motores de automação e temas visuais que estão chegando ao aplicativo.</p>
+      </header>
+
+      <div class="roadmap-grid">
+        <article class="roadmap-card">
+          <div class="card-top"><span class="card-icon" aria-hidden="true">🌐</span><span class="status-tag status-testing">Em Testes</span></div>
+          <h3 class="card-title">Live Preview Full-Stack &amp; LAN</h3>
+          <p class="card-desc">Orquestração simultânea de Frontend e Backend com conexões locais via QR Code e inspeção responsiva estilo DevTools.</p>
+          <ul class="card-list"><li>Conexão automática entre servidor web e APIs</li><li>Acesso por dispositivos móveis na mesma rede LAN</li><li>Controles de viewport e escala dinâmica</li></ul>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="card-top"><span class="card-icon" aria-hidden="true">📸</span><span class="status-tag status-dev">Em Desenvolvimento</span></div>
+          <h3 class="card-title">Capturas por Rotas &amp; Seções</h3>
+          <p class="card-desc">Varredura headless determinística das telas da aplicação com salvamento organizado em taxonomia hierárquica.</p>
+          <ul class="card-list"><li>Padrão <code>[projeto]/[rota]/[seção].png</code></li><li>Suporte a projetos Vite e páginas HTML estáticas</li><li>Animações e fontes congeladas para capturas limpas</li></ul>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="card-top"><span class="card-icon" aria-hidden="true">⌨️</span><span class="status-tag status-done">Concluído</span></div>
+          <h3 class="card-title">Atalhos Contextuais por Tela</h3>
+          <p class="card-desc">Navegação inteligente com atalhos globais, por abas e específicos para a tela ativa.</p>
+          <ul class="card-list"><li>Atalhos Globais, de Abas e Contextuais</li><li>Proteção em campos de texto e webviews</li></ul>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="card-top"><span class="card-icon" aria-hidden="true">🧩</span><span class="status-tag status-planned">Planejado</span></div>
+          <h3 class="card-title">Analisador de Componentes</h3>
+          <p class="card-desc">Diagnóstico estático que identifica redundâncias visuais e sugere trechos elegíveis para modularização.</p>
+          <ul class="card-list"><li>Detecção de marcações DOM duplicadas em HTML/JSX/Vue</li><li>Score de recomendação de refatoração modular</li></ul>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="card-top"><span class="card-icon" aria-hidden="true">🔄</span><span class="status-tag status-ready">Pronto para Release</span></div>
+          <h3 class="card-title">Atualização In-Place</h3>
+          <p class="card-desc">Novo instalador NSIS para substituir versões de forma contínua sem perder dados ou preferências.</p>
+          <ul class="card-list"><li>Substituição de versão transparente</li><li>Preservação do histórico e preferências locais</li></ul>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="card-top"><span class="card-icon" aria-hidden="true">🎨</span><span class="status-tag status-ready">Pronto</span></div>
+          <h3 class="card-title">Frutiger Aero &amp; Cyber Neon</h3>
+          <p class="card-desc">Duas experiências visuais imersivas: vidro aquático clássico e terminal sci-fi com scanlines CRT.</p>
+          <ul class="card-list"><li>Frutiger Aero White (Web 2.0 Glossy)</li><li>Cyber Neon (HUD Terminal Sci-Fi)</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -448,6 +506,7 @@
             <li><a href="#recursos" class="hover:text-[#58a6ff] transition-colors">Recursos &amp; Diagnósticos</a></li>
             <li><a href="docs.html" class="hover:text-[#58a6ff] transition-colors">Documentação Técnica</a></li>
             <li><a href="#temas" class="hover:text-[#58a6ff] transition-colors">Galeria de Temas</a></li>
+            <li><a href="#roadmap" class="hover:text-[#58a6ff] transition-colors">Em breve / Roadmap</a></li>
             <li><a href="#download" class="hover:text-[#58a6ff] transition-colors">Opções de download</a></li>
             <li><a href="#equipe" class="hover:text-[#58a6ff] transition-colors">Desenvolvedores</a></li>
             <li><a href="#contato" class="hover:text-[#58a6ff] transition-colors">Contato</a></li>
