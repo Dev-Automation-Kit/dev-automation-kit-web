@@ -91,26 +91,35 @@ document.addEventListener('DOMContentLoaded', () => {
   if (themePreview && themeButtons.length) {
     const themeClasses = Object.values(themeConfig).map(theme => theme.className);
 
-    function selectTheme(button) {
+    function selectTheme(button, animate = true) {
       const theme = themeConfig[button.getAttribute('data-theme')];
       if (!theme) return;
 
-      themeButtons.forEach(tab => {
-        const selected = tab === button;
-        tab.classList.toggle('active', selected);
-        tab.setAttribute('aria-selected', String(selected));
-        tab.setAttribute('tabindex', selected ? '0' : '-1');
-      });
-      themePreview.classList.remove(...themeClasses);
-      themePreview.classList.add(theme.className);
-      themePreview.setAttribute('aria-labelledby', button.id);
-      if (themeTitle) themeTitle.textContent = theme.title;
-      if (themeHeading) themeHeading.textContent = theme.heading;
-      if (themeDescription) themeDescription.textContent = theme.description;
-      if (themeTag) themeTag.textContent = theme.tag;
-      if (themeStatus) {
-        themeStatus.textContent = theme.status;
-        themeStatus.classList.toggle('is-roadmap', Boolean(theme.roadmap));
+      const updatePreview = () => {
+        themeButtons.forEach(tab => {
+          const selected = tab === button;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+          tab.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        themePreview.classList.remove(...themeClasses);
+        themePreview.classList.add(theme.className);
+        themePreview.setAttribute('aria-labelledby', button.id);
+        if (themeTitle) themeTitle.textContent = theme.title;
+        if (themeHeading) themeHeading.textContent = theme.heading;
+        if (themeDescription) themeDescription.textContent = theme.description;
+        if (themeTag) themeTag.textContent = theme.tag;
+        if (themeStatus) {
+          themeStatus.textContent = theme.status;
+          themeStatus.classList.toggle('is-roadmap', Boolean(theme.roadmap));
+        }
+      };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (animate && document.startViewTransition && !prefersReducedMotion) {
+        document.startViewTransition(updatePreview);
+      } else {
+        updatePreview();
       }
     }
 
@@ -129,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    selectTheme(themeButtons.find(button => button.classList.contains('active')) || themeButtons[0]);
+    selectTheme(themeButtons.find(button => button.classList.contains('active')) || themeButtons[0], false);
   }
 
   /* =========================================================================

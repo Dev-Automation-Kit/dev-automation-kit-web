@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Central de Documentação Oficial — Dev Automation Kit</title>
   
   <!-- SEO & Meta Tags -->
@@ -60,6 +60,9 @@
 
   <!-- Estilos Customizados e Design System Oficial -->
   <link rel="stylesheet" href="styles.css">
+  <script type="speculationrules">
+    {"prerender":[{"source":"document","where":{"selector_matches":"a[href^='index.html']"},"eagerness":"moderate"}]}
+  </script>
 </head>
 <body class="docs-page bg-[#0d1117] text-[#f0f6fc] antialiased selection:bg-[#58a6ff]/30 selection:text-[#79c0ff]">
   <a class="skip-link" href="#documentacao">Pular para a documentação</a>
@@ -110,15 +113,15 @@
 
           <div class="docs-card-grid">
             <div class="docs-card glass-card">
-              <h3>Separação Estrutural &amp; Otimização de Tokens</h3>
+              <h3>Separação estrutural e otimização de tokens</h3>
               <p>Elimina o ruído no envio de código para LLMs. Permite fracionar o projeto em 9 categorias funcionais (papéis técnicos), sanitizar segredos e aplicar compressão cirúrgica de tokens com preservação sintática.</p>
             </div>
             <div class="docs-card glass-card">
-              <h3>Baterias Executáveis (.devkit-battery)</h3>
+              <h3>Baterias executáveis (.devkit-battery)</h3>
               <p>Pipelines portáveis e executáveis de testes. Crie suítes customizadas, exporte para arquivos <code>.devkit-battery</code> e execute com um duplo clique no modo autônomo compacto do sistema operacional.</p>
             </div>
             <div class="docs-card glass-card">
-              <h3>Auditoria Local Pró-Ativa</h3>
+              <h3>Auditoria local pró-ativa</h3>
               <p>Detecte clones de código via CPD, rastreie memory leaks e antipadrões em React/TypeScript, audite arquivos <code>.env</code> e elimine dependências fantasma sem depender de pipelines externas de CI/CD.</p>
             </div>
             <div class="docs-card glass-card">
@@ -131,7 +134,7 @@
         <!-- SEÇÃO 02: OBJETIVOS E PROPÓSITO -->
         <section id="objetivos" class="docs-section glass-panel" aria-labelledby="titulo-objetivos">
           <p class="eyebrow">02 / PROPÓSITO</p>
-          <h2 id="titulo-objetivos">Objetivos e Propósito</h2>
+          <h2 id="titulo-objetivos">Objetivos e propósito</h2>
           <ul>
             <li><strong>Aumentar a precisão das respostas das IAs:</strong> fornecer apenas o contexto relevante através de separação por papéis funcionais e estimativa dinâmica de tokens.</li>
             <li><strong>Reduzir o consumo de tokens:</strong> aplicar compressão inteligente de indentações redundantes e operadores sem comprometer linguagens sensíveis à indentação (Python, YAML).</li>
@@ -145,7 +148,7 @@
         <!-- SEÇÃO 03: CONTEXTO PARA IA & SEPARAÇÃO ESTRUTURAL -->
         <section id="contexto-ia" class="docs-section glass-panel" aria-labelledby="titulo-contexto">
           <p class="eyebrow">03 / CONTEXTO PARA IA</p>
-          <h2 id="titulo-contexto">Gerador Inteligente de Contexto &amp; Otimização Estrutural</h2>
+          <h2 id="titulo-contexto">Gerador inteligente de contexto e otimização estrutural</h2>
           <p>O <strong>explorador visual em árvore</strong> (<code>tree-explorer.js</code>), inspirado no VS Code, possibilita navegar granularmente pelo projeto com busca em tempo real, seleção por pasta e filtros inteligentes.</p>
           <p>O motor de cálculo monitora o peso em KB/MB e a estimativa de tokens em tempo real adotando a taxa de <strong>aproximadamente 4 caracteres por token</strong>, permitindo planejar o envio exato para as janelas de Claude, GPT-4, Cursor e Gemini.</p>
           
@@ -154,7 +157,7 @@
             <p>A estimativa em tempo real considera caracteres limpos e oferece margem segura para planejamento de prompts. A contagem final varia conforme o tokenizer específico de cada LLM.</p>
           </div>
 
-          <h3>Estratégias de Particionamento e Compilação</h3>
+          <h3>Estratégias de particionamento e compilação</h3>
           <div class="docs-table-wrapper" role="region" aria-label="Modos de exportação de contexto" tabindex="0">
             <table class="docs-table">
               <thead><tr><th scope="col">Modo / Flag</th><th scope="col">Funcionamento e Aplicação</th></tr></thead>
@@ -187,7 +190,7 @@
             </table>
           </div>
 
-          <h3>As 9 Categorias Funcionais do Classificador Estrutural</h3>
+          <h3>As 9 categorias funcionais do classificador estrutural</h3>
           <p>O motor <code>separador-estrutural.mjs</code> e o compilador <code>classificar-contexto.mjs</code> utilizam heurísticas de caminho e inspeção sintática do conteúdo para agrupar o código nas 9 categorias funcionais a seguir:</p>
           
           <div class="docs-audits">
@@ -229,10 +232,10 @@
             </div>
           </div>
 
-          <h3>Relatório de Acoplamento e Mistura de Responsabilidades</h3>
+          <h3>Relatório de acoplamento e mistura de responsabilidades</h3>
           <p>O analisador estrutural detecta quando um mesmo arquivo acumula múltiplas responsabilidades (por exemplo, um componente que une elementos visuais de UI, chamadas diretas de banco de dados e gerenciamento de estado complexo). Ele emite um relatório quantitativo de <strong>mistura de papéis</strong>, indicando a taxa de pureza arquitetural do repositório.</p>
 
-          <h3>Comandos CLI para Contexto e Separação Estrutural</h3>
+          <h3>Comandos CLI para contexto e separação estrutural</h3>
           <div class="docs-code-container">
             <div class="docs-code-header">
               <span>Compilação com Separação por Papel e Otimização de Tokens</span>
@@ -253,27 +256,27 @@
         <!-- SEÇÃO 04: BATERIAS EXECUTÁVEIS & DIAGNÓSTICOS -->
         <section id="diagnosticos" class="docs-section glass-panel" aria-labelledby="titulo-diagnosticos">
           <p class="eyebrow">04 / QUALIDADE &amp; BATERIAS</p>
-          <h2 id="titulo-diagnosticos">Baterias Customizadas Executáveis &amp; Diagnósticos Locais</h2>
+          <h2 id="titulo-diagnosticos">Baterias customizadas executáveis e diagnósticos locais</h2>
 
-          <h3>O Formato Executável <code>.devkit-battery</code></h3>
+          <h3>O formato executável <code>.devkit-battery</code></h3>
           <p>Na versão <strong>v0.1.4f-alpha</strong>, o Dev Automation Kit introduz o formato <strong><code>.devkit-battery</code></strong>: uma especificação leve e declarativa que empacota suítes personalizadas de testes, scripts de diagnósticos e parâmetros de execução de repositórios.</p>
 
           <div class="docs-card-grid">
             <div class="docs-card glass-card">
-              <h3>Associação Nativa no SO</h3>
+              <h3>Associação nativa no SO</h3>
               <p>Arquivos com extensão <code>.devkit-battery</code> são associados diretamente ao aplicativo no Windows e Linux (MIME type <code>application/x-devkit-battery</code>), permitindo execução com duplo clique no explorador de arquivos.</p>
             </div>
             <div class="docs-card glass-card">
-              <h3>Modo Autônomo Compacto (*Standalone Mode*)</h3>
+              <h3>Modo autônomo compacto (*standalone mode*)</h3>
               <p>Ao abrir um arquivo de bateria externa, a interface é instanciada em dimensões otimizadas (850x440px), exibindo exclusivamente os testes em execução, logs em tempo real e o progresso da suíte.</p>
             </div>
             <div class="docs-card glass-card">
-              <h3>Aba Dedicada de Baterias</h3>
+              <h3>Aba dedicada de baterias</h3>
               <p>Um painel exclusivo na interface gráfica desktop para gerenciar, compor novas suítes de testes, importar configurações prévias e exportar baterias prontas para compartilhar com outros membros da equipe.</p>
             </div>
           </div>
 
-          <h3>Suíte Completa de Diagnósticos Locais</h3>
+          <h3>Suíte completa de diagnósticos locais</h3>
           <dl class="docs-audits">
             <div>
               <dt>Detector de Clones de Código (CPD)</dt>
@@ -305,7 +308,7 @@
             </div>
           </dl>
 
-          <h3>Execução de Diagnósticos via CLI</h3>
+          <h3>Execução de diagnósticos via CLI</h3>
           <div class="docs-code-container">
             <div class="docs-code-header">
               <span>Detector de Clones de Código (CPD)</span>
@@ -318,9 +321,9 @@
         <!-- SEÇÃO 05: WORKSPACES & PROVEDORES DE IA -->
         <section id="workspaces-ia" class="docs-section glass-panel" aria-labelledby="titulo-workspaces-ia">
           <p class="eyebrow">05 / GERENCIAMENTO &amp; SEGURANÇA</p>
-          <h2 id="titulo-workspaces-ia">Workspaces Avançados &amp; Gestão de Provedores de IA</h2>
+          <h2 id="titulo-workspaces-ia">Workspaces avançados e gestão de provedores de IA</h2>
 
-          <h3>Gerenciamento de Workspaces</h3>
+          <h3>Gerenciamento de workspaces</h3>
           <p>A versão <strong>v0.1.4f-alpha</strong> aprimora substancialmente a gestão do fluxo de trabalho diário com projetos:</p>
           <ul>
             <li><strong>Sistema de Modais para Metadados:</strong> Permite atribuir apelidos amigáveis, tags e descrições customizadas a cada repositório, facilitando a identificação rápida em bases extensas de código.</li>
@@ -328,21 +331,21 @@
             <li><strong>Histórico &amp; Workspaces Favoritos:</strong> Alternância imediata entre projetos recentes com persistência local de preferências e status de auditoria.</li>
           </ul>
 
-          <h3>Gestão Segura de Chaves com <code>safeStorage</code></h3>
+          <h3>Gestão segura de chaves com <code>safeStorage</code></h3>
           <p>Para desenvolvedores que desejam utilizar integrações diretas com modelos de linguagem:</p>
           <ul>
             <li><strong>Múltiplas Chaves Nomeadas:</strong> Cadastro flexível de credenciais para <strong>Google Gemini</strong> e <strong>OpenAI</strong> com rótulos personalizados (ex.: "Chave Pessoal", "Equipe Prod").</li>
             <li><strong>Criptografia Nativa em Disco:</strong> As chaves são protegidas com a API <code>safeStorage</code> do Electron, que utiliza o armazenamento criptográfico seguro do sistema operacional (DPAPI no Windows, Secret Service/libsecret no Linux e Keychain no macOS). Nenhum segredo é salvo em texto plano.</li>
           </ul>
 
-          <h3>Personalização Visual e Temas</h3>
+          <h3>Personalização visual e temas</h3>
           <p>O aplicativo suporta múltiplos temas customizados via variáveis CSS nativas: <strong>Dark Glass (Padrão)</strong>, <strong>Light (Claro)</strong>, com os novos temas conceituais <strong>Windows 7 / Frutiger Aero</strong> e <strong>Cyberpunk HUD</strong> em desenvolvimento contínuo.</p>
         </section>
 
         <!-- SEÇÃO 06: PRIVACIDADE E SEGURANÇA -->
         <section id="privacidade" class="docs-section glass-panel" aria-labelledby="titulo-privacidade">
           <p class="eyebrow">06 / PRIVACY-FIRST</p>
-          <h2 id="titulo-privacidade">Privacidade, Segurança e Modelo Local</h2>
+          <h2 id="titulo-privacidade">Privacidade, segurança e modelo local</h2>
           
           <div class="docs-callout docs-callout-green">
             <strong>Garantia de privacidade do produto</strong>
@@ -351,7 +354,7 @@
 
           <p>O aplicativo opera sob a premissa de <strong>Privacidade em Primeiro Lugar (Privacy-First)</strong>: não armazena dados de navegação ou código do usuário em servidores na nuvem.</p>
           
-          <h3>Sanitização Automática de Segredos</h3>
+          <h3>Sanitização automática de segredos</h3>
           <p>Os filtros nativos de contexto bloqueiam automaticamente credenciais, arquivos <code>.env</code>, certificados, chaves privadas (<code>.pem</code>, <code>.key</code>), bancos de dados locais (<code>.sqlite</code>, <code>.db</code>), artefatos binários e pastas pesadas como <code>node_modules</code>, <code>dist</code>, <code>build</code> e <code>.git</code>.</p>
           <p>O uso de provedores remotos de IA cadastrados é estritamente <strong>opcional</strong>. Todo o motor de contexto, análise estrutural e diagnósticos de integridade de código funciona sem qualquer conexão à internet.</p>
         </section>
@@ -359,7 +362,7 @@
         <!-- SEÇÃO 07: DISTRIBUIÇÃO E FAQ -->
         <section id="distribuicao-faq" class="docs-section glass-panel" aria-labelledby="titulo-distribuicao">
           <p class="eyebrow">07 / PLATAFORMAS E DÚVIDAS</p>
-          <h2 id="titulo-distribuicao">Formas de Distribuição &amp; FAQ</h2>
+          <h2 id="titulo-distribuicao">Formas de distribuição e FAQ</h2>
           
           <div class="docs-card-grid">
             <div class="docs-card glass-card">
@@ -380,7 +383,7 @@
 
           <p><a href="index.html#download">Ver opções de download da versão v0.1.4f-alpha <i data-lucide="arrow-right" class="w-4 h-4 inline-block align-middle" aria-hidden="true"></i></a></p>
 
-          <h3>Perguntas Frequentes</h3>
+          <h3>Perguntas frequentes</h3>
           <div class="docs-faq">
             <details open>
               <summary>Para quem é indicado o Dev Automation Kit?</summary>
