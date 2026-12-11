@@ -42,6 +42,53 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* =========================================================================
+     ANIMAÇÃO CONTÍNUA DO ROADMAP
+     ========================================================================= */
+  const roadmapTimeline = document.getElementById('roadmap-timeline');
+  const roadmapTrack = roadmapTimeline?.querySelector('.roadmap-track');
+  const roadmapItems = document.getElementById('roadmap-items');
+  const roadmapMotionToggle = document.getElementById('roadmap-motion-toggle');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let roadmapDuplicate = null;
+
+  if (roadmapTimeline && roadmapTrack && roadmapItems && roadmapMotionToggle) {
+    const updateRoadmapMotion = () => {
+      if (reducedMotionQuery.matches) {
+        roadmapTimeline.classList.remove('is-animated', 'is-paused');
+        roadmapDuplicate?.remove();
+        roadmapDuplicate = null;
+        roadmapMotionToggle.disabled = true;
+        roadmapMotionToggle.setAttribute('aria-pressed', 'false');
+        roadmapMotionToggle.textContent = 'Animação reduzida pelo sistema';
+        return;
+      }
+
+      if (!roadmapDuplicate) {
+        roadmapDuplicate = roadmapItems.cloneNode(true);
+        roadmapDuplicate.removeAttribute('id');
+        roadmapDuplicate.setAttribute('aria-hidden', 'true');
+        roadmapDuplicate.setAttribute('inert', '');
+        roadmapDuplicate.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+        roadmapTrack.append(roadmapDuplicate);
+      }
+
+      roadmapTimeline.classList.add('is-animated');
+      roadmapMotionToggle.disabled = false;
+      roadmapMotionToggle.textContent = 'Pausar animação';
+      roadmapMotionToggle.setAttribute('aria-pressed', 'false');
+    };
+
+    roadmapMotionToggle.addEventListener('click', () => {
+      const isPaused = roadmapTimeline.classList.toggle('is-paused');
+      roadmapMotionToggle.setAttribute('aria-pressed', String(isPaused));
+      roadmapMotionToggle.textContent = isPaused ? 'Retomar animação' : 'Pausar animação';
+    });
+
+    updateRoadmapMotion();
+    reducedMotionQuery.addEventListener('change', updateRoadmapMotion);
+  }
+
+  /* =========================================================================
      PRÉVIA INTERATIVA DOS TEMAS OFICIAIS E DO ROADMAP
      ========================================================================= */
   const themeButtons = Array.from(document.querySelectorAll('.theme-switch-btn'));

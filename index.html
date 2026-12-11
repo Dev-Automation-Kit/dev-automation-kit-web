@@ -76,22 +76,32 @@
        ========================================================================= -->
   <main><section id="sobre" class="hero-section">
     <div class="site-container">
-      <div class="hero-copy">
-        <p class="eyebrow">DEV AUTOMATION KIT / APLICATIVO DESKTOP <span class="release-badge">v0.1.4f-alpha</span></p>
-        <h1>Seu projeto, pronto para o próximo prompt.</h1>
-        <p>Selecione arquivos, estime tokens e prepare contexto para IA. Explore também diagnósticos locais para investigar sua base de código.</p>
-        <div class="hero-actions"><a class="site-download" href="#download">Opções de download</a><a class="secondary-action" href="docs.html">Documentação</a></div>
-      </div>
-      <div class="max-w-5xl mx-auto mt-12 app-screenshot-frame">
-        <div class="mockup-window rounded-2xl border border-[rgba(240,246,252,0.15)] overflow-hidden shadow-2xl bg-[#161b22]">
-          <div class="screenshot-titlebar bg-[#161b22] px-4 py-3 border-b border-[rgba(240,246,252,0.1)] flex items-center gap-2 select-none">
-            <span class="w-3 h-3 rounded-full bg-[#f85149] inline-block" aria-hidden="true"></span>
-            <span class="w-3 h-3 rounded-full bg-[#d29922] inline-block" aria-hidden="true"></span>
-            <span class="w-3 h-3 rounded-full bg-[#2ea043] inline-block" aria-hidden="true"></span>
-            <span class="ml-2 text-xs font-mono text-[#8b949e]">Dev Automation Kit v0.1.4f-alpha — Interface Desktop</span>
-          </div>
-          <img src="assets/img/dev-automation-kit.png" alt="Interface Real do Dev Automation Kit" class="app-screenshot w-full h-auto object-cover block" width="1912" height="1079" loading="lazy" decoding="async">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">DEV AUTOMATION KIT / APLICATIVO DESKTOP <span class="release-badge">v0.1.4f-alpha</span></p>
+          <h1>Seu projeto, pronto para o próximo prompt.</h1>
+          <p>Selecione arquivos, estime tokens e prepare contexto para IA. Explore também diagnósticos locais para investigar sua base de código.</p>
+          <div class="hero-actions"><a class="site-download" href="#download">Opções de download</a><a class="secondary-action" href="docs.html">Documentação</a></div>
         </div>
+        <aside class="hero-visual" aria-label="Resumo da interface">
+          <div class="app-screenshot-frame">
+            <div class="mockup-window rounded-2xl border border-[rgba(240,246,252,0.15)] overflow-hidden shadow-2xl bg-[#161b22]">
+              <div class="screenshot-titlebar bg-[#161b22] px-4 py-3 border-b border-[rgba(240,246,252,0.1)] flex items-center gap-2 select-none">
+                <span class="w-3 h-3 rounded-full bg-[#f85149] inline-block" aria-hidden="true"></span>
+                <span class="w-3 h-3 rounded-full bg-[#d29922] inline-block" aria-hidden="true"></span>
+                <span class="w-3 h-3 rounded-full bg-[#2ea043] inline-block" aria-hidden="true"></span>
+                <span class="ml-2 text-xs font-mono text-[#8b949e]">Dev Automation Kit v0.1.4f-alpha</span>
+              </div>
+              <img src="assets/img/dev-automation-kit.png" alt="Interface Real do Dev Automation Kit" class="app-screenshot w-full h-auto object-cover block" width="1912" height="1079" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>9</strong><span>Categorias técnicas</span></div>
+            <div><strong>100%</strong><span>Local e privado</span></div>
+            <div><strong>AST</strong><span>Diagnósticos JS/TS</span></div>
+          </div>
+          <div class="hero-status"><span>Arquitetura modular</span><p>Core independente, workspaces inteligentes e ferramentas executadas localmente.</p></div>
+        </aside>
       </div>
     </div>
   </section>
@@ -248,51 +258,65 @@
         <span class="roadmap-badge">Roadmap v1.5.0</span>
         <p class="eyebrow">PRÓXIMAS FUNCIONALIDADES</p>
         <h2>Em breve no Dev Automation Kit</h2>
-        <p>Conheça os próximos recursos, motores de automação e temas visuais que estão chegando ao aplicativo.</p>
+        <p>Acompanhe o progresso dos recursos: os concluídos vêm primeiro, seguidos pelo que está em desenvolvimento e no planejamento.</p>
       </header>
 
-      <div class="roadmap-grid">
-        <article class="roadmap-card">
-          <div class="card-top"><span class="card-icon" aria-hidden="true">🌐</span><span class="status-tag status-testing">Em Testes</span></div>
-          <h3 class="card-title">Live Preview Full-Stack &amp; LAN</h3>
-          <p class="card-desc">Orquestração simultânea de Frontend e Backend com conexões locais via QR Code e inspeção responsiva estilo DevTools.</p>
-          <ul class="card-list"><li>Conexão automática entre servidor web e APIs</li><li>Acesso por dispositivos móveis na mesma rede LAN</li><li>Controles de viewport e escala dinâmica</li></ul>
-        </article>
+      <div class="roadmap-controls">
+        <span>Progresso do projeto <span aria-hidden="true">·</span> da conclusão ao planejamento</span>
+        <button id="roadmap-motion-toggle" class="roadmap-motion-toggle" type="button" aria-controls="roadmap-timeline" aria-pressed="false" disabled>Pausar animação</button>
+      </div>
+      <div class="roadmap-timeline" id="roadmap-timeline" aria-label="Linha do tempo horizontal de funcionalidades">
+        <div class="roadmap-track">
+          <div class="roadmap-group" id="roadmap-items">
+            <article class="roadmap-card roadmap-item">
+              <span class="timeline-node" aria-hidden="true">⌨️</span>
+              <div class="card-top"><span class="timeline-index">Etapa 01</span><span class="status-tag status-done">Concluído</span></div>
+              <h3 class="card-title">Atalhos Contextuais por Tela</h3>
+              <p class="card-desc">Navegação inteligente com atalhos globais, por abas e específicos para a tela ativa.</p>
+              <ul class="card-list"><li>Atalhos Globais, de Abas e Contextuais</li><li>Proteção em campos de texto e webviews</li></ul>
+            </article>
 
-        <article class="roadmap-card">
-          <div class="card-top"><span class="card-icon" aria-hidden="true">📸</span><span class="status-tag status-dev">Em Desenvolvimento</span></div>
-          <h3 class="card-title">Capturas por Rotas &amp; Seções</h3>
-          <p class="card-desc">Varredura headless determinística das telas da aplicação com salvamento organizado em taxonomia hierárquica.</p>
-          <ul class="card-list"><li>Padrão <code>[projeto]/[rota]/[seção].png</code></li><li>Suporte a projetos Vite e páginas HTML estáticas</li><li>Animações e fontes congeladas para capturas limpas</li></ul>
-        </article>
+            <article class="roadmap-card roadmap-item">
+              <span class="timeline-node" aria-hidden="true">🔄</span>
+              <div class="card-top"><span class="timeline-index">Etapa 02</span><span class="status-tag status-ready">Pronto para Release</span></div>
+              <h3 class="card-title">Atualização In-Place</h3>
+              <p class="card-desc">Novo instalador NSIS para substituir versões de forma contínua sem perder dados ou preferências.</p>
+              <ul class="card-list"><li>Substituição de versão transparente</li><li>Preservação do histórico e preferências locais</li></ul>
+            </article>
 
-        <article class="roadmap-card">
-          <div class="card-top"><span class="card-icon" aria-hidden="true">⌨️</span><span class="status-tag status-done">Concluído</span></div>
-          <h3 class="card-title">Atalhos Contextuais por Tela</h3>
-          <p class="card-desc">Navegação inteligente com atalhos globais, por abas e específicos para a tela ativa.</p>
-          <ul class="card-list"><li>Atalhos Globais, de Abas e Contextuais</li><li>Proteção em campos de texto e webviews</li></ul>
-        </article>
+            <article class="roadmap-card roadmap-item">
+              <span class="timeline-node" aria-hidden="true">🎨</span>
+              <div class="card-top"><span class="timeline-index">Etapa 03</span><span class="status-tag status-ready">Pronto</span></div>
+              <h3 class="card-title">Frutiger Aero &amp; Cyber Neon</h3>
+              <p class="card-desc">Duas experiências visuais imersivas: vidro aquático clássico e terminal sci-fi com scanlines CRT.</p>
+              <ul class="card-list"><li>Frutiger Aero White (Web 2.0 Glossy)</li><li>Cyber Neon (HUD Terminal Sci-Fi)</li></ul>
+            </article>
 
-        <article class="roadmap-card">
-          <div class="card-top"><span class="card-icon" aria-hidden="true">🧩</span><span class="status-tag status-planned">Planejado</span></div>
-          <h3 class="card-title">Analisador de Componentes</h3>
-          <p class="card-desc">Diagnóstico estático que identifica redundâncias visuais e sugere trechos elegíveis para modularização.</p>
-          <ul class="card-list"><li>Detecção de marcações DOM duplicadas em HTML/JSX/Vue</li><li>Score de recomendação de refatoração modular</li></ul>
-        </article>
+            <article class="roadmap-card roadmap-item">
+              <span class="timeline-node" aria-hidden="true">🌐</span>
+              <div class="card-top"><span class="timeline-index">Etapa 04</span><span class="status-tag status-testing">Em Testes</span></div>
+              <h3 class="card-title">Live Preview Full-Stack &amp; LAN</h3>
+              <p class="card-desc">Orquestração simultânea de Frontend e Backend com conexões locais via QR Code e inspeção responsiva estilo DevTools.</p>
+              <ul class="card-list"><li>Conexão automática entre servidor web e APIs</li><li>Acesso por dispositivos móveis na mesma rede LAN</li><li>Controles de viewport e escala dinâmica</li></ul>
+            </article>
 
-        <article class="roadmap-card">
-          <div class="card-top"><span class="card-icon" aria-hidden="true">🔄</span><span class="status-tag status-ready">Pronto para Release</span></div>
-          <h3 class="card-title">Atualização In-Place</h3>
-          <p class="card-desc">Novo instalador NSIS para substituir versões de forma contínua sem perder dados ou preferências.</p>
-          <ul class="card-list"><li>Substituição de versão transparente</li><li>Preservação do histórico e preferências locais</li></ul>
-        </article>
+            <article class="roadmap-card roadmap-item">
+              <span class="timeline-node" aria-hidden="true">📸</span>
+              <div class="card-top"><span class="timeline-index">Etapa 05</span><span class="status-tag status-dev">Em Desenvolvimento</span></div>
+              <h3 class="card-title">Capturas por Rotas &amp; Seções</h3>
+              <p class="card-desc">Varredura headless determinística das telas da aplicação com salvamento organizado em taxonomia hierárquica.</p>
+              <ul class="card-list"><li>Padrão <code>[projeto]/[rota]/[seção].png</code></li><li>Suporte a projetos Vite e páginas HTML estáticas</li><li>Animações e fontes congeladas para capturas limpas</li></ul>
+            </article>
 
-        <article class="roadmap-card">
-          <div class="card-top"><span class="card-icon" aria-hidden="true">🎨</span><span class="status-tag status-ready">Pronto</span></div>
-          <h3 class="card-title">Frutiger Aero &amp; Cyber Neon</h3>
-          <p class="card-desc">Duas experiências visuais imersivas: vidro aquático clássico e terminal sci-fi com scanlines CRT.</p>
-          <ul class="card-list"><li>Frutiger Aero White (Web 2.0 Glossy)</li><li>Cyber Neon (HUD Terminal Sci-Fi)</li></ul>
-        </article>
+            <article class="roadmap-card roadmap-item">
+              <span class="timeline-node" aria-hidden="true">🧩</span>
+              <div class="card-top"><span class="timeline-index">Etapa 06</span><span class="status-tag status-planned">Planejado</span></div>
+              <h3 class="card-title">Analisador de Componentes</h3>
+              <p class="card-desc">Diagnóstico estático que identifica redundâncias visuais e sugere trechos elegíveis para modularização.</p>
+              <ul class="card-list"><li>Detecção de marcações DOM duplicadas em HTML/JSX/Vue</li><li>Score de recomendação de refatoração modular</li></ul>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
